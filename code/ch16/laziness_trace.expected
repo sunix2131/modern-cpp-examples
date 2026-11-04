@@ -1,0 +1,9 @@
+конвейер собран — и ни одного вызова
+  filter(3)
+  transform(3)
+получили 30
+  filter(8)
+  transform(8)
+получили 80
+  filter(1)
+  filter(9)

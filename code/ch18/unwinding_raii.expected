@@ -1,0 +1,8 @@
+  вход: main
+  вход: explore
+  вход: open_door
+  выход: open_door
+  выход: explore
+  поймали в main: дверь заклинило
+  игра продолжается
+  выход: main

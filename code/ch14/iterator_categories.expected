@@ -1,0 +1,4 @@
+vector:       произвольный доступ? true
+list:         произвольный доступ? false, назад? true
+forward_list: назад? false
+map:          произвольный доступ? false, назад? true

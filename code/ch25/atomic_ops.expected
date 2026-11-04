@@ -1,0 +1,5 @@
+load: 8
+fetch_add(5): было 8, стало 13
+exchange(1): было 13, стало 1
+CAS 1->20: true, стало 20
+CAS 1->30: false, в expected теперь 20

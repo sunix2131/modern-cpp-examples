@@ -1,0 +1,3 @@
+монет: 2, сумма: 25
+ключей: 1
+у Bag<int> есть total? true, у Bag<Key>? false

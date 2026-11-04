@@ -1,0 +1,5 @@
+alignof(char)   = 1
+alignof(short)  = 2
+alignof(int)    = 4
+alignof(double) = 8
+адрес price кратен 8? true

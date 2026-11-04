@@ -1,0 +1,52 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": { "CMAKE_COMPILE_WARNING_AS_ERROR": "ON" }
+    },
+    {
+      "name": "gcc",
+      "displayName": "GCC + libstdc++",
+      "inherits": "base",
+      "cacheVariables": { "CMAKE_CXX_COMPILER": "g++-16" }
+    },
+    {
+      "name": "clang",
+      "displayName": "Clang + libc++ (для import std)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_CXX_FLAGS": "-stdlib=libc++ -Wno-reserved-module-identifier",
+        "CMAKE_EXE_LINKER_FLAGS": "-stdlib=libc++ -Wl,-rpath,/opt/cxx/lib"
+      }
+    },
+    {
+      "name": "asan",
+      "displayName": "GCC + AddressSanitizer + UBSan",
+      "inherits": "gcc",
+      "cacheVariables": { "DUNGEON_SANITIZE": "ON" }
+    },
+    {
+      "name": "tsan",
+      "displayName": "GCC + ThreadSanitizer",
+      "inherits": "gcc",
+      "cacheVariables": { "DUNGEON_TSAN": "ON" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "gcc", "configurePreset": "gcc" },
+    { "name": "clang", "configurePreset": "clang" },
+    { "name": "asan", "configurePreset": "asan" },
+    { "name": "tsan", "configurePreset": "tsan" }
+  ],
+  "testPresets": [
+    { "name": "gcc", "configurePreset": "gcc", "output": { "outputOnFailure": true } },
+    { "name": "clang", "configurePreset": "clang", "output": { "outputOnFailure": true } },
+    { "name": "asan", "configurePreset": "asan", "output": { "outputOnFailure": true } },
+    { "name": "tsan", "configurePreset": "tsan", "output": { "outputOnFailure": true } }
+  ]
+}

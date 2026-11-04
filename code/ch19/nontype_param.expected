@@ -1,0 +1,2 @@
+клеток 8, ширина 4, sizeof 8
+sizeof FixedGrid<int, 10, 10> = 400

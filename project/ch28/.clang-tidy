@@ -1,0 +1,19 @@
+# «Подземелье», глава 28: какие проверки clang-tidy включены и почему выключены остальные.
+Checks: >
+  bugprone-*,
+  performance-*,
+  modernize-*,
+  -bugprone-easily-swappable-parameters,
+  -modernize-use-trailing-return-type,
+  -modernize-use-nodiscard,
+  -modernize-use-designated-initializers,
+  -modernize-use-scoped-lock,
+  -performance-enum-size
+# Пояснения к выключенным:
+#   easily-swappable-parameters — (x, y) двух int у нас повсюду, и это нормально;
+#   use-trailing-return-type    — стиль «auto f() -> int», в книге его нет;
+#   use-nodiscard                — требует [[nodiscard]] у каждого геттера: шумно;
+#   use-designated-initializers — тоже вопрос стиля;
+#   use-scoped-lock              — для одного мьютекса lock_guard уместен (CP.20);
+#   enum-size                    — экономить три байта на Command незачем.
+WarningsAsErrors: '*'

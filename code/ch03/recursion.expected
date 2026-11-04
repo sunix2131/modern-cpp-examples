@@ -1,0 +1,8 @@
+factorial(4) вызвана
+  factorial(3) вызвана
+    factorial(2) вызвана
+      factorial(1) вызвана
+      factorial(1) = 1 — дно
+    factorial(2) = 2
+  factorial(3) = 6
+factorial(4) = 24

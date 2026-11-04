@@ -1,0 +1,203 @@
+// «Подземелье», глава 14: правила игры.
+#include "game.h"
+
+#include <print>
+#include <utility>
+
+namespace dungeon {
+
+namespace {
+constexpr int chest_gold = 25;
+constexpr int hero_strike = 3;
+
+Offset step(Command command) {
+    switch (command) {
+        case Command::Up:    return {0, -1};
+        case Command::Down:  return {0, 1};
+        case Command::Left:  return {-1, 0};
+        case Command::Right: return {1, 0};
+        case Command::Drop:
+        case Command::Quit:
+        case Command::Unknown: break;
+    }
+    return {0, 0};
+}
+}  // namespace
+
+std::vector<Item> first_chest_loot() {
+    return {
+        Item{.price = 40, .name = "Меч +1"},
+        Item{.price = 15, .name = "Зелье лечения"},
+        Item{.price = 60, .name = "Карта подземелья"},
+    };
+}
+
+std::vector<std::unique_ptr<Monster>> spawn_monsters(const Level& level) {
+    std::vector<std::unique_ptr<Monster>> monsters;
+    for (int y = 0; y < level.height(); ++y) {
+        for (int x = 0; x < level.width(y); ++x) {
+            Position p{x, y};
+            switch (level.symbol(p)) {
+                case 'g': monsters.push_back(std::make_unique<Goblin>(p)); break;
+                case 'r': monsters.push_back(std::make_unique<Rat>(p)); break;
+                default: break;
+            }
+        }
+    }
+    return monsters;
+}
+
+std::map<Position, Item> spawn_items(const Level& level) {
+    std::map<Position, Item> items;
+    for (int y = 0; y < level.height(); ++y) {
+        for (int x = 0; x < level.width(y); ++x) {
+            if (level.symbol(Position{x, y}) == '!') {
+                items.try_emplace(Position{x, y}, Item{.price = 15, .name = "Зелье лечения"});
+            }
+        }
+    }
+    return items;
+}
+
+Monster* monster_at(Game& game, Position p) {
+    for (auto& m : game.monsters) {
+        if (m->position() == p) {
+            return m.get();
+        }
+    }
+    return nullptr;
+}
+
+const Monster* monster_at(const Game& game, Position p) {
+    for (const auto& m : game.monsters) {
+        if (m->position() == p) {
+            return m.get();
+        }
+    }
+    return nullptr;
+}
+
+namespace {
+
+constexpr int junk_price = 3;          // всё дешевле — хлам
+
+bool is_dead(const std::unique_ptr<Monster>& monster) {
+    return !monster->alive();
+}
+
+// Убрать павших: erase_if удаляет элементы, для которых условие истинно.
+void remove_dead(Game& game) {
+    std::erase_if(game.monsters, is_dead);
+}
+
+void fight(Game& game, Monster& monster) {
+    monster.take_hit(hero_strike);
+    std::println("Вы бьёте: {} -{} HP.", monster.name(), hero_strike);
+    if (monster.alive()) {
+        monster.respond(game.hero);    // виртуальный вызов: ответит гоблин или крыса
+        return;
+    }
+    std::println("Победа! {} больше не встанет.", monster.name());
+    Item loot = monster.take_loot();
+    std::println("На пол падает: {}.", loot.name);
+    game.floor_items.insert_or_assign(monster.position(), std::move(loot));
+    remove_dead(game);   // после этой строки ссылка monster висит — больше её не трогаем
+}
+
+}  // namespace
+
+Command parse_command(char c) {
+    switch (c) {
+        case 'w': return Command::Up;
+        case 's': return Command::Down;
+        case 'a': return Command::Left;
+        case 'd': return Command::Right;
+        case 'x': return Command::Drop;
+        case 'q': return Command::Quit;
+        default:  return Command::Unknown;
+    }
+}
+
+void draw(const Game& game) {
+    for (int y = 0; y < game.level.height(); ++y) {
+        for (int x = 0; x < game.level.width(y); ++x) {
+            Position p{x, y};
+            char c = game.level.symbol(p);
+            if (p == game.hero.position()) {
+                c = '@';
+            } else if (const Monster* m = monster_at(game, p)) {
+                c = m->symbol();
+            } else if (game.floor_items.contains(p)) {
+                c = '*';                       // на полу что-то лежит
+            } else if (c == 'g' || c == 'r' || c == '!') {
+                c = ' ';                       // монстр отсюда ушёл навсегда
+            } else if (game.level.cell(p) == Cell::Chest && game.chest_open) {
+                c = ' ';
+            }
+            std::print("{}", c);
+        }
+        std::println();
+    }
+    std::print("HP {}/{}  золото {}", game.hero.hp(), game.hero.max_hp(), game.hero.gold());
+    if (const Item* best = game.hero.best_item()) {
+        std::print("  сумка: {}, лучшее: {}", game.hero.items().size(), best->name);
+    }
+    std::println();
+}
+
+bool try_move(Game& game, Command command) {
+    if (command == Command::Drop || command == Command::Quit || command == Command::Unknown) {
+        return false;
+    }
+    Position next = game.hero.position() + step(command);
+    if (Monster* monster = monster_at(game, next)) {
+        fight(game, *monster);         // в клетке монстр — вместо шага бой
+        return false;
+    }
+    if (game.level.cell(next) == Cell::Wall) {
+        std::println("Бум! Там стена.");
+        return false;
+    }
+    game.hero.move_to(next);
+    return true;
+}
+
+int drop_junk(Game& game) {
+    std::vector<Item> junk = game.hero.drop_cheaper_than(junk_price);
+    for (const Item& item : junk) {
+        std::println("Вы выбрасываете: {}.", item.name);
+    }
+    return static_cast<int>(junk.size());
+}
+
+bool visit_cell(Game& game) {
+    Position here = game.hero.position();
+    if (game.floor_items.contains(here)) {
+        std::println("Вы подбираете: {}.", game.floor_items.at(here).name);
+        game.hero.add_item(std::move(game.floor_items.at(here)));
+        game.floor_items.erase(here);
+    }
+    switch (game.level.cell(game.hero.position())) {
+        case Cell::Chest:
+            if (!game.chest_open) {
+                game.chest_open = true;
+                game.hero.add_gold(chest_gold);
+                std::println("Сундук! +{} золота.", chest_gold);
+                for (Item& item : game.chest_loot) {
+                    std::println("  берёте: {}", item.name);
+                    game.hero.add_item(std::move(item));   // перекладываем — без копии
+                }
+                game.chest_loot.clear();   // остались «пустые» предметы — убираем их
+            }
+            return false;
+        case Cell::Exit:
+            std::println("Выход найден! Золота собрано: {}.", game.hero.gold());
+            return true;
+        case Cell::Wall:
+        case Cell::Floor:
+            return false;
+    }
+    return false;
+}
+
+}  // namespace dungeon
