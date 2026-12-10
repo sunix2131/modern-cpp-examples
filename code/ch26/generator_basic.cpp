@@ -5,9 +5,9 @@
 
 std::generator<std::string> vending_machine() {
     std::println("  автомат: включаюсь");
-    co_yield "шоколадка";                   // отдать значение и уснуть
+    co_yield "шоколадку";                   // отдать значение и уснуть
     std::println("  автомат: щёлк");
-    co_yield "вафля";
+    co_yield "вафлю";
     std::println("  автомат: щёлк");
     co_yield "леденец";
     std::println("  автомат: пусто, выключаюсь");

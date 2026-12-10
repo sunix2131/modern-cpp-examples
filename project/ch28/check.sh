@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # «Подземелье», глава 28: одна команда проверяет всё перед коммитом.
-#   сборка GCC и Clang с -Werror, тесты, ASan+UBSan, TSan, clang-tidy, демо-прогон.
+#   сборка GCC и Clang с -Werror, тесты, ASan+UBSan, TSan, clang-tidy, демопрогон.
 # Запуск: ./check.sh   (из любого каталога)
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -24,7 +24,7 @@ for preset in gcc clang asan tsan; do
     quiet ctest --preset "$preset"
 done
 
-echo "== демо-прогон под ASan"
+echo "== демопрогон под ASan"
 (cd build/asan && quiet ./dungeon < ../../demo_input.txt)
 
 echo "== clang-tidy"
