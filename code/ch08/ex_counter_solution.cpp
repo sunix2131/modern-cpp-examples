@@ -1,4 +1,4 @@
-// Счётчик горящих факелов.
+// Счетчик горящих факелов.
 #include <print>
 
 class LitTorch {
@@ -11,7 +11,7 @@ public:
     static int lit() { return lit_count; }
 
 private:
-    static inline int lit_count = 0;                 // один счётчик на весь класс
+    static inline int lit_count = 0;                 // один счетчик на весь класс
 };
 
 int main() {

@@ -28,14 +28,14 @@ std::unique_ptr<Monster> make_monster(char symbol, Position p);   // nullptr —
 std::vector<std::unique_ptr<Monster>> spawn_monsters(const Level& level);
 std::map<Position, Item> spawn_items(const Level& level);
 
-// Наблюдатели: указатель на монстра в клетке или nullptr. Владение не передаётся.
+// Наблюдатели: указатель на монстра в клетке или nullptr. Владение не передается.
 Monster* monster_at(Game& game, Position p);
 const Monster* monster_at(const Game& game, Position p);
 
 Command parse_command(char c);
 void draw(const Game& game);
 bool try_move(Game& game, Command command);   // true — шаг удался
-int drop_junk(Game& game);                    // выбросить дешёвое, вернёт сколько
+int drop_junk(Game& game);                    // выбросить дешевое, вернет сколько
 void show_inventory(const Game& game);        // опись сумки по убыванию цены
 bool visit_cell(Game& game);                  // true — игра окончена
 

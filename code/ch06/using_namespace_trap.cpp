@@ -2,7 +2,7 @@
 #include <algorithm>
 #include <print>
 
-using namespace std;   // так нельзя (особенно в заголовке): тащит сотни имён
+using namespace std;   // так нельзя (особенно в заголовке): тащит сотни имен
 
 int count = 0;         // своя переменная count
 

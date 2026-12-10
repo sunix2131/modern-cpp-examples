@@ -3,7 +3,7 @@
 
 int main() {
     std::unique_ptr<int> key = std::make_unique<int>(7);
-    std::unique_ptr<int> spare = key;      // так нельзя: второй ключ не выдаётся
+    std::unique_ptr<int> spare = key;      // так нельзя: второй ключ не выдается
     return *spare;
 }
 

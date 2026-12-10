@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# Библиотека: всё, кроме main.
+# Библиотека: все, кроме main.
 add_library(dungeon_core level.cpp hero.cpp)
 target_include_directories(dungeon_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_options(dungeon_core PRIVATE -Wall -Wextra -pedantic)

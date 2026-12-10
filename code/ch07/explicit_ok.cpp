@@ -1,4 +1,4 @@
-// С explicit случайное преобразование не пройдёт.
+// С explicit случайное преобразование не пройдет.
 class Gold {
 public:
     explicit Gold(int amount) : amount_{amount} {}

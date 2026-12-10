@@ -6,7 +6,7 @@ public:
     explicit Health(int max) : max_{max}, current_{max_} {}   // current_ объявлен раньше!
     int current() const { return current_; }
 private:
-    int current_;   // инициализируется ПЕРВЫМ — из ещё пустого max_
+    int current_;   // инициализируется ПЕРВЫМ — из еще пустого max_
     int max_;
 };
 

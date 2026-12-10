@@ -19,7 +19,7 @@ public:
     void act() const override { std::println("летучая мышь улетает"); }
 };
 
-class Stone : public Creature {};                    // act не заменён — будет версия базы
+class Stone : public Creature {};                    // act не заменен — будет версия базы
 
 void turn(const Creature& c) {
     c.act();                                         // какой act? решится во время работы

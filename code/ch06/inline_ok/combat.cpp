@@ -1,4 +1,4 @@
-// combat.cpp пользуется damage и общим счётчиком total_hits.
+// combat.cpp пользуется damage и общим счетчиком total_hits.
 #include "damage.h"
 
 int hit(int attack) {

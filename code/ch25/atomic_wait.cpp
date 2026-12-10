@@ -13,7 +13,7 @@ int main() {
 
     std::println("main: открываю ворота");
     gate.store(1);
-    gate.notify_one();                      // разбудить того, кто ждёт
+    gate.notify_one();                      // разбудить того, кто ждет
 }
 
 // build: sanitize=thread

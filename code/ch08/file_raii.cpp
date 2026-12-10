@@ -1,4 +1,4 @@
-// std::ofstream — RAII-обёртка над файлом: закрывается сам.
+// std::ofstream — RAII-обертка над файлом: закрывается сам.
 #include <filesystem>
 #include <fstream>
 #include <print>
@@ -9,7 +9,7 @@ int main() {
     {
         std::ofstream log{log_path};                 // открыли файл
         log << "Игра началась\n";
-        log << "Герой нашёл сундук\n";
+        log << "Герой нашел сундук\n";
     }                                                // закрыли сами: деструктор ofstream
 
     std::ifstream in{log_path};                      // читаем обратно

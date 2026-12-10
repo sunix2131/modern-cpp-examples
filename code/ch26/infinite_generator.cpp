@@ -12,7 +12,7 @@ std::generator<int> rewards() {
 }
 
 int main() {
-    for (int gold : rewards() | std::views::take(6)) {   // берём сколько нужно
+    for (int gold : rewards() | std::views::take(6)) {   // берем сколько нужно
         std::print("{} ", gold);
     }
     std::println();

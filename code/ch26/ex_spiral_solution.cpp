@@ -19,7 +19,7 @@ std::generator<Position> spiral() {
                 p.y += dy;
                 co_yield p;
             }
-            int turned_dx = -dy;                    // поворот на 90° по часовой (y растёт вниз)
+            int turned_dx = -dy;                    // поворот на 90° по часовой (y растет вниз)
             dy = dx;
             dx = turned_dx;
         }

@@ -4,7 +4,7 @@
 class Chest {
 public:
     explicit Chest(int gold) : gold_{new int{gold}} {}
-    ~Chest() { delete gold_; }                // сундук сам убирает своё золото
+    ~Chest() { delete gold_; }                // сундук сам убирает свое золото
     int gold() const { return *gold_; }
 private:
     int* gold_;

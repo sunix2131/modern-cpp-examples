@@ -8,7 +8,7 @@
 class SpinLock {
 public:
     void lock() {
-        while (flag_.test_and_set(std::memory_order_acquire)) {   // занято — ждём
+        while (flag_.test_and_set(std::memory_order_acquire)) {   // занято — ждем
             flag_.wait(true, std::memory_order_relaxed);          // C++20: спать, а не крутиться
         }
     }

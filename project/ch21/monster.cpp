@@ -11,7 +11,7 @@ Goblin::Goblin(Position position)
 void Goblin::respond(Hero& hero) {
     constexpr int bite = 3;
     hero.take_damage(bite);
-    std::println("{} бьёт дубиной! -{} HP.", name(), bite);
+    std::println("{} бьет дубиной! -{} HP.", name(), bite);
 }
 
 Rat::Rat(Position position)

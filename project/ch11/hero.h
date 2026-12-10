@@ -28,7 +28,7 @@ public:
     // Сумка: копируется вместе с героем — правило нуля, ничего не пишем.
     const std::vector<Item>& items() const { return items_; }
     bool has_item(const Item& item) const;
-    void add_item(Item item);           // берёт предмет во владение
+    void add_item(Item item);           // берет предмет во владение
     const Item* best_item() const;      // самый ценный или nullptr, если сумка пуста
 
 private:

@@ -8,9 +8,9 @@ int main() {
     loot[1] = "монета";
     std::string& coin = loot[1];            // ссылка внутрь вектора значений
     for (int i = 2; i < 50; ++i) {
-        loot[i] = "камень";                 // вектор растёт и переезжает
+        loot[i] = "камень";                 // вектор растет и переезжает
     }
-    std::println("{}", coin);               // coin смотрит в освобождённую память
+    std::println("{}", coin);               // coin смотрит в освобожденную память
 }
 
 // build: expect-sanitizer=address:heap-use-after-free

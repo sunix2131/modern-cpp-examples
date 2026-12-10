@@ -20,7 +20,7 @@ int main() {
     using us = std::chrono::microseconds;
     std::println("копия:       {} мкс", std::chrono::duration_cast<us>(t1 - t0).count());
     std::println("перемещение: {} мкс", std::chrono::duration_cast<us>(t2 - t1).count());
-    std::println("в копии {}, в перемещённом {}, в старом {}", copy.size(), moved.size(), chest.size());
+    std::println("в копии {}, в перемещенном {}, в старом {}", copy.size(), moved.size(), chest.size());
 }
 
 // build: output-varies

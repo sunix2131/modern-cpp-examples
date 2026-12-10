@@ -8,7 +8,7 @@ int main() {
     hp.store(8);                                     // записать
     std::println("load: {}", hp.load());             // прочитать: 8
 
-    int before = hp.fetch_add(5);                    // прибавить; вернёт СТАРОЕ значение
+    int before = hp.fetch_add(5);                    // прибавить; вернет СТАРОЕ значение
     std::println("fetch_add(5): было {}, стало {}", before, hp.load());
 
     int old = hp.exchange(1);                        // записать новое, вернуть старое

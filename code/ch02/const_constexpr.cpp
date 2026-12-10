@@ -1,4 +1,4 @@
-// const — «не меняется», constexpr — «известно ещё при сборке».
+// const — «не меняется», constexpr — «известно еще при сборке».
 #include <print>
 
 int main() {

@@ -17,7 +17,7 @@ void open_door() {
 void explore() {
     Guard g{"explore"};
     open_door();
-    std::println("  сюда не дойдём");
+    std::println("  сюда не дойдем");
 }
 
 int main() {

@@ -79,7 +79,7 @@ void remove_dead(Game& game) {
 
 void fight(Game& game, Monster& monster) {
     monster.take_hit(hero_strike);
-    std::println("Вы бьёте: {} -{} HP.", monster.name(), hero_strike);
+    std::println("Вы бьете: {} -{} HP.", monster.name(), hero_strike);
     if (monster.alive()) {
         monster.respond(game.hero);    // виртуальный вызов: ответит гоблин или крыса
         return;
@@ -88,7 +88,7 @@ void fight(Game& game, Monster& monster) {
     Item loot = monster.take_loot();
     std::println("Вы забираете трофей: {}.", loot.name);
     game.hero.add_item(std::move(loot));
-    remove_dead(game);   // после этой строки ссылка monster висит — больше её не трогаем
+    remove_dead(game);   // после этой строки ссылка monster висит — больше ее не трогаем
 }
 
 }  // namespace
@@ -114,7 +114,7 @@ void draw(const Game& game) {
             } else if (const Monster* m = monster_at(game, p)) {
                 c = m->symbol();
             } else if (c == 'g' || c == 'r') {
-                c = ' ';                       // монстр отсюда ушёл навсегда
+                c = ' ';                       // монстр отсюда ушел навсегда
             } else if (game.level.cell(p) == Cell::Chest && game.chest_open) {
                 c = ' ';
             }
@@ -154,7 +154,7 @@ bool visit_cell(Game& game) {
                 game.hero.add_gold(chest_gold);
                 std::println("Сундук! +{} золота.", chest_gold);
                 for (Item& item : game.chest_loot) {
-                    std::println("  берёте: {}", item.name);
+                    std::println("  берете: {}", item.name);
                     game.hero.add_item(std::move(item));   // перекладываем — без копии
                 }
                 game.chest_loot.clear();   // остались «пустые» предметы — убираем их

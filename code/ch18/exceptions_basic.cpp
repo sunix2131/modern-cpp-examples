@@ -11,7 +11,7 @@ int price_of(const std::string& item) {
 }
 
 int buy(int gold, const std::string& item) {
-    int price = price_of(item);                 // если бросили — сюда не вернёмся
+    int price = price_of(item);                 // если бросили — сюда не вернемся
     if (price > gold) {
         throw std::runtime_error{"не хватает золота"};
     }

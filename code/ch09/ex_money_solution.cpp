@@ -29,7 +29,7 @@ int main() {
     Money sword_price{1'200};
     wallet += Money{75};
     Money loot = wallet + Money{1'000};
-    std::println("кошелёк: {} з {} м", wallet.gold(), wallet.copper());
+    std::println("кошелек: {} з {} м", wallet.gold(), wallet.copper());
     std::println("с добычей: {} з {} м", loot.gold(), loot.copper());
     std::println("хватает на меч? {}", loot >= sword_price);
     std::println("ровно 13 з 25 м? {}", loot == Money{1'325});

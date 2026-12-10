@@ -18,7 +18,7 @@ Gem polish(Gem g) {
 
 int main() {
     std::vector<Gem> pouch;
-    pouch.reserve(10);                   // место заранее: рост не помешает подсчёту
+    pouch.reserve(10);                   // место заранее: рост не помешает подсчету
 
     Gem ruby{"рубин"};
     const Gem opal{"опал"};

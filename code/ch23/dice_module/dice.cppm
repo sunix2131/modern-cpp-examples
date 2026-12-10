@@ -3,7 +3,7 @@ export module dice;
 
 import std;
 
-#define DICE_DEBUG 1                    // макрос живёт только внутри модуля
+#define DICE_DEBUG 1                    // макрос живет только внутри модуля
 
 export namespace dice {
 

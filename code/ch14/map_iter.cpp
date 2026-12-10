@@ -11,6 +11,6 @@ int main() {
     }
     std::println("{} = {}", rat->first, rat->second);   // закладка цела: узлы не переезжают
 
-    kills.erase(kills.find("гоблин"));              // удаление — портит только удалённый
+    kills.erase(kills.find("гоблин"));              // удаление — портит только удаленный
     std::println("{} = {}, видов {}", rat->first, rat->second, kills.size());
 }

@@ -1,4 +1,4 @@
-// Журнал боёв конвейером.
+// Журнал боев конвейером.
 #include <format>
 #include <print>
 #include <ranges>

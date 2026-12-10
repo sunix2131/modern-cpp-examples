@@ -1,7 +1,7 @@
 // Главный интерфейс модуля bestiary: собирает разделы и выставляет их наружу.
 export module bestiary;
 
-export import :goblin;                  // всё экспортированное из раздела — тоже наружу
+export import :goblin;                  // все экспортированное из раздела — тоже наружу
 export import :rat;
 
 import std;

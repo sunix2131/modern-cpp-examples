@@ -4,11 +4,11 @@
 #include <string_view>
 
 std::string make_title() {
-    return "Подземелье: уровень первый, сырой и тёмный";
+    return "Подземелье: уровень первый, сырой и темный";
 }
 
 int main() {
-    std::string_view title = make_title();   // так нельзя: строка умрёт в конце строки
+    std::string_view title = make_title();   // так нельзя: строка умрет в конце строки
     std::println("{}", title);
 }
 

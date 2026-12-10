@@ -39,7 +39,7 @@ bool Hero::has_item(const Item& item) const {
 }
 
 void Hero::add_item(const Item& item) {
-    items_.push_back(item);              // в сумку кладётся копия
+    items_.push_back(item);              // в сумку кладется копия
 }
 
 const Item* Hero::best_item() const {

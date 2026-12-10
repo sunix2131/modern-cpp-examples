@@ -28,7 +28,7 @@ int main() {
     std::println("2) Scroll b = fire;");
     Scroll b = fire;
     std::println("3) b = ice;");
-    Scroll ice{"лёд"};
+    Scroll ice{"лед"};
     b = ice;
     std::println("4) передача по значению");
     read_copy(fire);

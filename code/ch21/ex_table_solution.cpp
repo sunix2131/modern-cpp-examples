@@ -1,4 +1,4 @@
-// Таблица и проверка её свойств при компиляции.
+// Таблица и проверка ее свойств при компиляции.
 #include <array>
 #include <print>
 
@@ -8,7 +8,7 @@ constexpr std::array<int, levels> make_hp_table() {
     std::array<int, levels> hp{};
     hp[0] = 10;
     for (std::size_t i = 1; i < hp.size(); ++i) {
-        hp[i] = hp[i - 1] + hp[i - 1] / 5 + 2;      // +20% и ещё 2
+        hp[i] = hp[i - 1] + hp[i - 1] / 5 + 2;      // +20% и еще 2
     }
     return hp;
 }

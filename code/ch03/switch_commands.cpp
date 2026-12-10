@@ -8,7 +8,7 @@ void react(char command) {
         case 'a': std::println("влево"); break;
         case 'd': std::println("вправо"); break;
         case 'Q':
-            [[fallthrough]];          // нарочно идём дальше: Q и q — одно и то же
+            [[fallthrough]];          // нарочно идем дальше: Q и q — одно и то же
         case 'q': std::println("выход"); break;
         default:  std::println("непонятная команда '{}'", command); break;
     }

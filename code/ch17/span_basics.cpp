@@ -1,4 +1,4 @@
-// std::span — окно на чужой массив: vector, array, C-массив — всё равно.
+// std::span — окно на чужой массив: vector, array, C-массив — все равно.
 #include <array>
 #include <print>
 #include <span>

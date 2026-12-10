@@ -1,4 +1,4 @@
-// Кошелёк, в котором не бывает минуса.
+// Кошелек, в котором не бывает минуса.
 #include <print>
 
 class Wallet {
@@ -26,7 +26,7 @@ private:
 };
 
 int main() {
-    Wallet wallet{-50};                 // минус не пройдёт: станет 0
+    Wallet wallet{-50};                 // минус не пройдет: станет 0
     wallet.earn(30);
     bool sword = wallet.spend(25);
     bool shield = wallet.spend(25);

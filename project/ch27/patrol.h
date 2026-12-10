@@ -1,5 +1,5 @@
 // «Подземелье», глава 27: маршруты патрулей — корутины, которые выдают шаги.
-// std::generator есть в libstdc++ (GCC), но ещё нет в libc++, с которой Clang
+// std::generator есть в libstdc++ (GCC), но еще нет в libc++, с которой Clang
 // собирает модули проекта (глава 23). Поэтому здесь свой маленький тип,
 // устроенный так же, как Countdown из раздела 26.3.
 #pragma once
@@ -12,7 +12,7 @@
 
 namespace dungeon {
 
-// Маршрут: next() будит корутину до следующего co_yield и отдаёт шаг.
+// Маршрут: next() будит корутину до следующего co_yield и отдает шаг.
 class Route {
 public:
     struct promise_type {
@@ -37,7 +37,7 @@ public:
     }
     ~Route() {
         if (handle_) {
-            handle_.destroy();                         // кадр корутины живёт в куче
+            handle_.destroy();                         // кадр корутины живет в куче
         }
     }
 

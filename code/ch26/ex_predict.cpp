@@ -3,7 +3,7 @@
 #include <print>
 
 struct Lantern {
-    Lantern() { std::println("фонарь зажжён"); }
+    Lantern() { std::println("фонарь зажжен"); }
     ~Lantern() { std::println("фонарь погас"); }
 };
 

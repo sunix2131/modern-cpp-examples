@@ -15,7 +15,7 @@ int main() {
     std::println("main: повара работают");
     arya.join();                            // дождаться, пока Арья закончит
     boris.join();
-    std::println("main: всё готово");
+    std::println("main: все готово");
 }
 
 // build: output-varies

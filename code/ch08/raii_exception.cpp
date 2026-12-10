@@ -5,7 +5,7 @@
 
 class Torch {
 public:
-    explicit Torch(const std::string& where) : where_{where} { std::println("  зажжён: {}", where_); }
+    explicit Torch(const std::string& where) : where_{where} { std::println("  зажжен: {}", where_); }
     ~Torch() { std::println("  погашен: {}", where_); }
 private:
     std::string where_;
@@ -15,7 +15,7 @@ void enter_cave() {
     Torch torch{"пещера"};
     std::println("  в пещере обвал!");
     throw std::runtime_error{"обвал"};    // аварийный выход из функции
-    std::println("  сюда не дойдём");
+    std::println("  сюда не дойдем");
 }
 
 int main() {

@@ -7,7 +7,7 @@ class Quiver {
 public:
     void add(const std::string& arrow) { arrows_.push_back(arrow); }
 
-    auto begin() const { return arrows_.begin(); }   // отдаём итераторы вектора —
+    auto begin() const { return arrows_.begin(); }   // отдаем итераторы вектора —
     auto end() const { return arrows_.end(); }       // и сами становимся «диапазоном»
 
 private:

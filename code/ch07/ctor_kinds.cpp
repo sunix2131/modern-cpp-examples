@@ -9,7 +9,7 @@ public:
     Monster(const std::string& name, int hp)          // основной конструктор
         : name_{name}, hp_{hp > 0 ? hp : 1} {}
 
-    explicit Monster(const std::string& name)         // делегирующий: передаёт работу основному
+    explicit Monster(const std::string& name)         // делегирующий: передает работу основному
         : Monster{name, 5} {}
 
     void show() const { std::println("{}: HP {}", name_, hp_); }

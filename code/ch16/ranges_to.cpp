@@ -17,7 +17,7 @@ int main() {
         | std::views::transform([](const Item& item) { return item.name; })
         | std::ranges::to<std::vector>();                    // view → настоящий vector
     names.push_back("камень");                               // теперь это обычный контейнер
-    std::println("имён: {}, последнее: {}", names.size(), names.back());
+    std::println("имен: {}, последнее: {}", names.size(), names.back());
 
     auto price_of = bag
         | std::views::transform([](const Item& item) { return std::pair{item.name, item.price}; })

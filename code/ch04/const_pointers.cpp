@@ -13,6 +13,6 @@ int main() {
     *fixed = 3;                 // ...а значение менять можно
     std::println("hp = {}", hp);
 
-    const int* const both = &gold;  // заперто всё
+    const int* const both = &gold;  // заперто все
     std::println("*both = {}", *both);
 }

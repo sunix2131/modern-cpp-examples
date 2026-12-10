@@ -7,5 +7,5 @@ foreach(name atomic_counter atomic_ops cas_claim cas_max release_acquire relaxed
     add_executable(ch25_${name} ${name}.cpp)
     target_link_libraries(ch25_${name} PRIVATE Threads::Threads)
 endforeach()
-# Большой atomic<Big> без инструкции процессора: Clang зовёт функции из libatomic.
+# Большой atomic<Big> без инструкции процессора: Clang зовет функции из libatomic.
 target_link_libraries(ch25_is_lock_free PRIVATE atomic)

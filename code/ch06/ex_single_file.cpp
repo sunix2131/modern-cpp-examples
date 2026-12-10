@@ -1,4 +1,4 @@
-// Всё пока в одном файле.
+// Все пока в одном файле.
 #include <print>
 
 int heal(int hp, int amount, int max_hp) {

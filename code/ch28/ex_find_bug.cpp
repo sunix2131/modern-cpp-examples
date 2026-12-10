@@ -1,4 +1,4 @@
-// Самодельный CHECK врёт в режиме «hard».
+// Самодельный CHECK врет в режиме «hard».
 #include <print>
 
 int failures = 0;
@@ -13,7 +13,7 @@ void check_hp(int hp, bool hard_mode) {
 }
 
 int main() {
-    check_hp(3, true);                      // в тяжёлом режиме 3 HP — нормально
+    check_hp(3, true);                      // в тяжелом режиме 3 HP — нормально
     std::println("провалов: {}", failures);
 }
 

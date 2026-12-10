@@ -27,7 +27,7 @@ private:
 
     int width_ = 0;
     int height_ = 0;
-    std::vector<T> cells_;     // не годится для T = bool: vector<bool> не отдаёт bool& (см. главу)
+    std::vector<T> cells_;     // не годится для T = bool: vector<bool> не отдает bool& (см. главу)
 };
 
 }  // namespace dungeon

@@ -4,7 +4,7 @@
 #include <vector>
 
 int average_damage(int count) {
-    std::vector<int> hits(count);          // владеет памятью: деструктор её освободит
+    std::vector<int> hits(count);          // владеет памятью: деструктор ее освободит
     for (int i = 0; i < count; ++i) {
         hits[i] = (i + 1) * 2;
     }

@@ -1,4 +1,4 @@
-// combat.cpp включает damage.h — получает своё определение damage.
+// combat.cpp включает damage.h — получает свое определение damage.
 #include "damage.h"
 
 int hit(int attack) {

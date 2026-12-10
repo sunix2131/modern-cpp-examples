@@ -9,7 +9,7 @@
 int main() {
     std::list<std::string> route{"зал", "кухня", "склеп", "башня"};   // у list нет it + 2
 
-    auto third = std::next(route.begin(), 2);          // два шага вперёд
+    auto third = std::next(route.begin(), 2);          // два шага вперед
     auto last = std::prev(route.end());                // шаг назад от end
     std::println("третья: {}, последняя: {}", *third, *last);
     std::println("от начала до склепа шагов: {}", std::distance(route.begin(), third));

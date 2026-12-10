@@ -9,7 +9,7 @@ consteval int checked_bonus(int percent) {
     return percent;
 }
 
-constinit int high_score = checked_bonus(42);       // глобальная, значение готово ещё до main
+constinit int high_score = checked_bonus(42);       // глобальная, значение готово еще до main
 
 int main() {
     constexpr int bonus = checked_bonus(25);

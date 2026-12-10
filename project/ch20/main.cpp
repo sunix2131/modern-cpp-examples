@@ -1,5 +1,5 @@
 // Сквозной проект «Подземелье», состояние после главы 20:
-// концепт MapObject: всё, что рисуется на карте, — герой, монстры, предметы.
+// концепт MapObject: все, что рисуется на карте, — герой, монстры, предметы.
 #include "game.h"
 #include "game_log.h"
 #include "save.h"
@@ -35,7 +35,7 @@ int main() {
         if (command == dungeon::Command::Quit) {
             log.write("игрок вышел");
             std::println("До встречи!");
-            return 0;                       // log всё равно запишет итог: сработает деструктор
+            return 0;                       // log все равно запишет итог: сработает деструктор
         }
         if (command == dungeon::Command::Inventory) {
             dungeon::show_inventory(game);

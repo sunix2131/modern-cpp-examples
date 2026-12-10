@@ -9,7 +9,7 @@ struct Item {
     int price = 0;
 };
 
-// Вернёт итератор на первый предмет дороже limit или last, если такого нет.
+// Вернет итератор на первый предмет дороже limit или last, если такого нет.
 std::vector<Item>::const_iterator find_expensive(std::vector<Item>::const_iterator first,
                                                  std::vector<Item>::const_iterator last,
                                                  int limit) {

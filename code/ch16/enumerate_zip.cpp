@@ -1,4 +1,4 @@
-// C++23: enumerate (номер + элемент) и zip (идём по двум сразу).
+// C++23: enumerate (номер + элемент) и zip (идем по двум сразу).
 #include <print>
 #include <ranges>
 #include <string>

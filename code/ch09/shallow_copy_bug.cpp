@@ -19,7 +19,7 @@ int main() {
     mine.put(0, 7);
     Backpack yours = mine;          // так нельзя: оба рюкзака смотрят в одни ячейки
     yours.put(0, 99);
-    std::println("в моём рюкзаке: {}", mine.get(0));   // 99 — а я не клал!
+    std::println("в моем рюкзаке: {}", mine.get(0));   // 99 — а я не клал!
 }   // и оба деструктора делают delete[] одного и того же
 
 // build: expect-sanitizer=address:double-free

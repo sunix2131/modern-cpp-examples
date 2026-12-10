@@ -1,4 +1,4 @@
-// Сокращённая запись: концепт перед auto в параметре (C++20).
+// Сокращенная запись: концепт перед auto в параметре (C++20).
 #include <concepts>
 #include <print>
 #include <ranges>
@@ -9,7 +9,7 @@ void heal(std::integral auto& hp, std::integral auto amount) {    // два не
     hp = hp + amount;
 }
 
-auto sum_all(const std::ranges::range auto& values) {            // всё, по чему можно пройти
+auto sum_all(const std::ranges::range auto& values) {            // все, по чему можно пройти
     std::ranges::range_value_t<decltype(values)> total{};
     for (const auto& v : values) {
         total = total + v;

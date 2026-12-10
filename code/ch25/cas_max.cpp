@@ -7,7 +7,7 @@
 void update_record(std::atomic<int>& record, int hit) {
     int current = record.load();
     while (hit > current && !record.compare_exchange_weak(current, hit)) {
-        // не вышло: кто-то успел раньше; current уже обновлён — проверяем снова
+        // не вышло: кто-то успел раньше; current уже обновлен — проверяем снова
     }
 }
 

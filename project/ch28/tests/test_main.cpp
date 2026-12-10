@@ -64,7 +64,7 @@ TEST_CASE("крыса на пути — вместо шага бой") {
     Game game = new_game();
     CHECK(try_move(game, Command::Right));          // крыса делает шаг навстречу
     int rat_hp = game.monsters.front()->hp();
-    CHECK(!try_move(game, Command::Right));         // упёрлись в крысу: бой, а не шаг
+    CHECK(!try_move(game, Command::Right));         // уперлись в крысу: бой, а не шаг
     CHECK(game.monsters.front()->hp() < rat_hp);
 }
 

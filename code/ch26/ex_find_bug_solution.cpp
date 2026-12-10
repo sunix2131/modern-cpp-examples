@@ -5,10 +5,10 @@
 #include <string_view>
 
 std::string load_story() {
-    return "В глубине подземелья спит старый дракон и сторожит своё золото";
+    return "В глубине подземелья спит старый дракон и сторожит свое золото";
 }
 
-std::generator<std::string_view> words(std::string story) {   // копия живёт в кадре корутины
+std::generator<std::string_view> words(std::string story) {   // копия живет в кадре корутины
     std::string_view text = story;
     while (!text.empty()) {
         auto space = text.find(' ');

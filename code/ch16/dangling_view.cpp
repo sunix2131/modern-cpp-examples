@@ -7,7 +7,7 @@ std::vector<int> make_loot() {
 }
 
 int main() {
-    auto it = std::ranges::max_element(make_loot());   // контейнер умрёт в конце строки
+    auto it = std::ranges::max_element(make_loot());   // контейнер умрет в конце строки
     return *it;                                          // так нельзя: it — dangling
 }
 

@@ -1,4 +1,4 @@
-// Свёртка: accumulate (C++98) и ranges::fold_left (C++23).
+// Свертка: accumulate (C++98) и ranges::fold_left (C++23).
 #include <algorithm>
 #include <numeric>
 #include <print>

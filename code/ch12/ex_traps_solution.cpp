@@ -8,7 +8,7 @@ class Trap {
 public:
     virtual ~Trap() = default;
     virtual std::string name() const = 0;
-    virtual int trigger(int hp) = 0;              // вернёт здоровье после срабатывания
+    virtual int trigger(int hp) = 0;              // вернет здоровье после срабатывания
 };
 
 class SpikeTrap final : public Trap {
@@ -21,7 +21,7 @@ class PoisonTrap final : public Trap {
 public:
     std::string name() const override { return "яд"; }
     int trigger(int hp) override {
-        dose_ = dose_ + 1;                        // каждый раз жжёт сильнее
+        dose_ = dose_ + 1;                        // каждый раз жжет сильнее
         return hp - dose_;
     }
 

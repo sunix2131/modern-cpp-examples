@@ -1,4 +1,4 @@
-// Наследование: гоблин «является» существом и умеет всё, что умеет существо.
+// Наследование: гоблин «является» существом и умеет все, что умеет существо.
 #include <print>
 #include <string>
 
@@ -18,7 +18,7 @@ private:
 class Goblin : public Creature {                     // Goblin — наследник Creature
 public:
     explicit Goblin(int bite) : Creature{"гоблин", 5}, bite_{bite} {}   // сначала строим базу
-    int bite() const { return bite_; }               // своё, чего нет у базы
+    int bite() const { return bite_; }               // свое, чего нет у базы
 
 private:
     int bite_;

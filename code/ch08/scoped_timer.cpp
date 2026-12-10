@@ -25,7 +25,7 @@ long long sum_to(int n) {
     for (int i = 1; i <= n; ++i) {
         total = total + i;
         if (total > 1'000'000'000'000) {
-            return -1;                // ранний выход — таймер всё равно отчитается
+            return -1;                // ранний выход — таймер все равно отчитается
         }
     }
     return total;

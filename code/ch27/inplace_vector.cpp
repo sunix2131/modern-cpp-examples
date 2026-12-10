@@ -11,7 +11,7 @@ int main() {
     std::println("на поясе {} из {}: {}", belt.size(), belt.capacity(), belt);
 
     if (!belt.try_push_back("невидимость")) {           // не влезло — пустой optional, без исключения
-        std::println("четвёртое не помещается");
+        std::println("четвертое не помещается");
     }
     try {
         belt.push_back("ловкость");                      // обычный push_back бросает

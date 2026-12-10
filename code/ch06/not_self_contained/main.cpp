@@ -1,4 +1,4 @@
-// level.h включён первым — и ему не хватает <vector>.
+// level.h включен первым — и ему не хватает <vector>.
 #include "level.h"
 
 #include <vector>

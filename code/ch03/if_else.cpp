@@ -8,11 +8,11 @@ int main() {
     if (hp <= 0) {
         std::println("Герой пал.");
     } else if (hp < 5 && has_potion) {
-        std::println("Здоровья мало, но есть зелье — пьём!");
+        std::println("Здоровья мало, но есть зелье — пьем!");
     } else if (hp < 5) {
         std::println("Здоровья мало, зелья нет. Бежим!");
     } else {
-        std::println("Всё в порядке.");
+        std::println("Все в порядке.");
     }
 
     bool is_night = false;

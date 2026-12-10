@@ -39,7 +39,7 @@ inline void report(std::string_view expr, std::source_location where) {
     std::println("    ПРОВАЛ {}:{}: {}", file, where.line(), expr);
 }
 
-inline int run_all() {                              // вернёт код для main: 0 — всё прошло
+inline int run_all() {                              // вернет код для main: 0 — все прошло
     int failed_tests = 0;
     for (const TestCase& test : registry()) {
         failures() = 0;
@@ -53,8 +53,8 @@ inline int run_all() {                              // вернёт код дл�
 
 }  // namespace mini_test
 
-// do { } while (false) — чтобы макрос вёл себя как одна инструкция (упражнение 28.2).
-// «...» вместо имени: запятая в CHECK(grid.at({2, 1}) == 'g') не разорвёт условие.
+// do { } while (false) — чтобы макрос вел себя как одна инструкция (упражнение 28.2).
+// «...» вместо имени: запятая в CHECK(grid.at({2, 1}) == 'g') не разорвет условие.
 #define CHECK(...)                                                           \
     do {                                                                     \
         if (!(__VA_ARGS__)) {                                                \
@@ -65,7 +65,7 @@ inline int run_all() {                              // вернёт код дл�
 #define MINI_TEST_CONCAT2(a, b) a##b
 #define MINI_TEST_CONCAT(a, b) MINI_TEST_CONCAT2(a, b)
 
-// TEST_CASE("имя") { … } — объявляет функцию-тест и регистрирует её.
+// TEST_CASE("имя") { … } — объявляет функцию-тест и регистрирует ее.
 #define TEST_CASE(name) TEST_CASE_IMPL(name, MINI_TEST_CONCAT(mini_test_fn_, __LINE__))
 #define TEST_CASE_IMPL(name, fn)                                             \
     static void fn();                                                        \

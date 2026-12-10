@@ -6,19 +6,19 @@
 std::generator<std::string> vending_machine() {
     std::println("  автомат: включаюсь");
     co_yield "шоколадку";                   // отдать значение и уснуть
-    std::println("  автомат: щёлк");
+    std::println("  автомат: щелк");
     co_yield "вафлю";
-    std::println("  автомат: щёлк");
+    std::println("  автомат: щелк");
     co_yield "леденец";
     std::println("  автомат: пусто, выключаюсь");
 }
 
 int main() {
     std::println("main: создаю автомат");
-    auto machine = vending_machine();       // тело ещё НЕ выполняется
+    auto machine = vending_machine();       // тело еще НЕ выполняется
     std::println("main: начинаю брать");
     for (const std::string& snack : machine) {
         std::println("main: взял {}", snack);
     }
-    std::println("main: всё");
+    std::println("main: все");
 }

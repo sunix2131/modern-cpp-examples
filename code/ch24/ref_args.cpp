@@ -13,14 +13,14 @@ void show(const int& purse) {
 
 int main() {
     int purse = 10;
-    // std::jthread t{add_gold, purse, 5};      // не соберётся: копию нельзя привязать к int&
+    // std::jthread t{add_gold, purse, 5};      // не соберется: копию нельзя привязать к int&
     {
         std::jthread t{add_gold, std::ref(purse), 5};
     }
     std::println("после std::ref: {}", purse);
 
     {
-        std::jthread t{show, purse};            // const int& — соберётся, но поток видит копию
+        std::jthread t{show, purse};            // const int& — соберется, но поток видит копию
         purse = 100;                            // копия уже сделана: поток этого не увидит
     }
     std::println("в main: {}", purse);

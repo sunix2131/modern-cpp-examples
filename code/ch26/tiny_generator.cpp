@@ -28,7 +28,7 @@ public:
     Countdown(const Countdown&) = delete;
     ~Countdown() {
         if (handle_) {
-            handle_.destroy();              // кадр корутины живёт в куче — убрать за собой
+            handle_.destroy();              // кадр корутины живет в куче — убрать за собой
         }
     }
 

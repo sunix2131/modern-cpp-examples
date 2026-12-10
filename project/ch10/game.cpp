@@ -85,7 +85,7 @@ bool visit_cell(Game& game) {
                 game.hero.add_gold(chest_gold);
                 std::println("Сундук! +{} золота.", chest_gold);
                 for (Item& item : game.chest_loot) {
-                    std::println("  берёте: {}", item.name);
+                    std::println("  берете: {}", item.name);
                     game.hero.add_item(std::move(item));   // перекладываем — без копии
                 }
                 game.chest_loot.clear();   // остались «пустые» предметы — убираем их

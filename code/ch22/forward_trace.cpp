@@ -22,7 +22,7 @@ void relay(T&& arg) {                          // T&& в шаблоне — пе
 int main() {
     Loud sword{"меч"};
     std::print("lvalue:  ");
-    relay(sword);                              // копия: sword нам ещё нужен
+    relay(sword);                              // копия: sword нам еще нужен
     std::println();
     std::print("rvalue:  ");
     relay(Loud{"щит"});                        // перемещение: временный можно забрать

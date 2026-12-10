@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# «Подземелье», глава 28: одна команда проверяет всё перед коммитом.
+# «Подземелье», глава 28: одна команда проверяет все перед коммитом.
 #   сборка GCC и Clang с -Werror, тесты, ASan+UBSan, TSan, clang-tidy, демопрогон.
 # Запуск: ./check.sh   (из любого каталога)
 set -euo pipefail
@@ -33,4 +33,4 @@ for f in *.cpp; do
     quiet clang-tidy --quiet "$f" -- -std=c++23 -I.
 done
 
-echo "Всё чисто."
+echo "Все чисто."

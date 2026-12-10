@@ -8,6 +8,6 @@ struct Position {
 
 int main() {
     Position hero{1, 2};               // агрегатная инициализация: x = 1, y = 2
-    Position chest{};                  // всё по умолчанию: (0, 0)
+    Position chest{};                  // все по умолчанию: (0, 0)
     std::println("герой ({}, {}), сундук ({}, {})", hero.x, hero.y, chest.x, chest.y);
 }

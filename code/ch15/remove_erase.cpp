@@ -1,4 +1,4 @@
-// remove не удаляет: он сдвигает «хорошие» вперёд. Удаляет erase.
+// remove не удаляет: он сдвигает «хорошие» вперед. Удаляет erase.
 #include <algorithm>
 #include <print>
 #include <vector>

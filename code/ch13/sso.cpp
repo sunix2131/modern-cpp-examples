@@ -13,7 +13,7 @@ int main() {
     for (int len = 0; len <= 24; ++len) {
         s.assign(static_cast<std::size_t>(len), 'x');
         if (len == 0 || len == 15 || len == 16 || len == 22 || len == 23) {
-            std::println("длина {:>2}: ёмкость {:>2}, буфер внутри объекта? {}", len, s.capacity(), inside(s));
+            std::println("длина {:>2}: емкость {:>2}, буфер внутри объекта? {}", len, s.capacity(), inside(s));
         }
     }
 }

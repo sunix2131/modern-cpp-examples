@@ -4,7 +4,7 @@
 
 std::function<int()> make_counter() {
     int count = 0;
-    return [&count]() { count = count + 1; return count; };   // так нельзя: count умрёт
+    return [&count]() { count = count + 1; return count; };   // так нельзя: count умрет
 }
 
 int main() {

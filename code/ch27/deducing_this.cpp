@@ -15,7 +15,7 @@ public:
     auto&& first(this Self&& self) {
         // forward_like (C++23): вернуть элемент с той же «категорией», что у сумки.
         // Просто forward<Self>(self).items_.front() не хватит: у front() нет версии
-        // для временных объектов, и временная сумка всё равно отдала бы string&.
+        // для временных объектов, и временная сумка все равно отдала бы string&.
         return std::forward_like<Self>(self.items_.front());
     }
 
@@ -32,7 +32,7 @@ int main() {
 
     const Bag& look = bag;
     std::println("первым лежит: {}", look.first());   // константная — только смотреть
-    // look.first() += "!";                 // не соберётся: const std::string&
+    // look.first() += "!";                 // не соберется: const std::string&
 
     static_assert(std::is_same_v<decltype(Bag{}.first()), std::string&&>);   // у временной — &&
     std::string taken = Bag{bag}.first();   // временная сумка — строку забираем перемещением

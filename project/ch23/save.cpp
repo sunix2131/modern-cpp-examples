@@ -55,7 +55,7 @@ bool save_game(const Game& game, const std::filesystem::path& path) {
     for (const auto& [pos, item] : game.floor_items) {
         std::println(out, "floor {} {} {} {}", pos.x, pos.y, item.price, item.name);
     }
-    out.close();               // дописать буфер на диск: ошибка записи тоже попадёт в out
+    out.close();               // дописать буфер на диск: ошибка записи тоже попадет в out
     return static_cast<bool>(out);
 }
 

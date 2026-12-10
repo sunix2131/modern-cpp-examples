@@ -34,13 +34,13 @@ public:
     }
 
 private:
-    // Окно на вектор: данные не копируются, размер берём свой.
+    // Окно на вектор: данные не копируются, размер берем свой.
     auto view() { return std::mdspan<T, std::dextents<int, 2>>{cells_.data(), height_, width_}; }
     auto view() const { return std::mdspan<const T, std::dextents<int, 2>>{cells_.data(), height_, width_}; }
 
     int width_ = 0;
     int height_ = 0;
-    std::vector<T> cells_;     // не годится для T = bool: vector<bool> не отдаёт bool& (см. главу 19)
+    std::vector<T> cells_;     // не годится для T = bool: vector<bool> не отдает bool& (см. главу 19)
 };
 
 }  // namespace dungeon

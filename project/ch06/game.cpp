@@ -6,7 +6,7 @@
 namespace dungeon {
 
 namespace {
-// Внутренняя кухня этого файла: снаружи не видна (безымянное пространство имён).
+// Внутренняя кухня этого файла: снаружи не видна (безымянное пространство имен).
 constexpr int chest_gold = 25;
 constexpr int goblin_bite = 3;
 }  // namespace

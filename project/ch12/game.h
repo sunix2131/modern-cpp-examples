@@ -24,7 +24,7 @@ struct Game {
 std::vector<Item> first_chest_loot();
 std::vector<std::unique_ptr<Monster>> spawn_monsters(const Level& level);
 
-// Наблюдатели: указатель на монстра в клетке или nullptr. Владение не передаётся.
+// Наблюдатели: указатель на монстра в клетке или nullptr. Владение не передается.
 Monster* monster_at(Game& game, Position p);
 const Monster* monster_at(const Game& game, Position p);
 

@@ -8,7 +8,7 @@
 using namespace std::chrono_literals;
 
 std::jthread start_counting() {
-    std::vector<int> loot{5, 10, 20};       // локальная — умрёт при выходе из функции
+    std::vector<int> loot{5, 10, 20};       // локальная — умрет при выходе из функции
     return std::jthread{[&loot] {           // захват по ссылке
         std::this_thread::sleep_for(50ms);
         int sum = 0;

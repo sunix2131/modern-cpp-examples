@@ -8,7 +8,7 @@
 
 namespace dungeon {
 
-// Всё, у чего есть позиция и символ, можно нарисовать на карте.
+// Все, у чего есть позиция и символ, можно нарисовать на карте.
 template <typename T>
 concept MapObject = requires(const T& obj) {
     { obj.position() } -> std::same_as<Position>;

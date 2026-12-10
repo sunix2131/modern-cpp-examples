@@ -10,8 +10,8 @@ struct Adventurer {
     ~Adventurer() { std::println("{} уходит домой", name); }
 
     void call_partner() const {
-        if (std::shared_ptr<Adventurer> p = partner.lock()) {   // жив ли ещё?
-            std::println("{} зовёт напарника: {}", name, p->name);
+        if (std::shared_ptr<Adventurer> p = partner.lock()) {   // жив ли еще?
+            std::println("{} зовет напарника: {}", name, p->name);
         } else {
             std::println("{}: напарника больше нет", name);
         }

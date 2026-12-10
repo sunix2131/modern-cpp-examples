@@ -13,7 +13,7 @@ public:
     Backpack& operator=(const Backpack& other) {
         delete[] slots_;                                // так нельзя: а если other — это мы?
         int* fresh = new int[other.size_];
-        std::copy(other.slots_, other.slots_ + other.size_, fresh);   // читаем удалённое
+        std::copy(other.slots_, other.slots_ + other.size_, fresh);   // читаем удаленное
         slots_ = fresh;
         size_ = other.size_;
         return *this;

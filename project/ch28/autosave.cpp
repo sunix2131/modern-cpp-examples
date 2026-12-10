@@ -27,7 +27,7 @@ void AutoSaver::run(const std::stop_token& stop) {
         std::string snapshot;
         {
             std::unique_lock lock{mutex_};
-            // Спим, пока нет снимка. Остановка тоже будит: тогда wait вернёт false.
+            // Спим, пока нет снимка. Остановка тоже будит: тогда wait вернет false.
             if (!bell_.wait(lock, stop, [this] { return pending_.has_value(); })) {
                 return;                            // попросили остановиться, писать нечего
             }

@@ -13,8 +13,8 @@ int main() {
     std::vector<int> west(2000, 5);
 
     std::future<long long> f = std::async(std::launch::async, count_gold, std::cref(east));
-    long long w = count_gold(west);         // а мы пока считаем своё
-    long long e = f.get();                  // ждём квитанцию (если ещё не готово)
+    long long w = count_gold(west);         // а мы пока считаем свое
+    long long e = f.get();                  // ждем квитанцию (если еще не готово)
 
     std::println("восток {}, запад {}, всего {}", e, w, e + w);
 }

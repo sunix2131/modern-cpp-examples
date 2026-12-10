@@ -13,7 +13,7 @@ inline std::string card(const auto& beast) {
     return std::format("{} (HP {}, урон {})", beast.name(), beast.hp, beast.damage);
 }
 
-int total_hp(const auto&... beasts) {   // свёртка из главы 22; шаблон — тело в интерфейсе
+int total_hp(const auto&... beasts) {   // свертка из главы 22; шаблон — тело в интерфейсе
     return (0 + ... + beasts.hp);
 }
 

@@ -12,7 +12,7 @@ struct Status {
 
 bool to_int(std::string_view text, int& out) {
     auto [rest, error] = std::from_chars(text.data(), text.data() + text.size(), out);
-    return error == std::errc{} && rest == text.data() + text.size();   // всё прочитано
+    return error == std::errc{} && rest == text.data() + text.size();   // все прочитано
 }
 
 bool parse_status(std::string_view line, Status& status) {

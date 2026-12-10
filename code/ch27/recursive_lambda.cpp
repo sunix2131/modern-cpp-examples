@@ -17,5 +17,5 @@ int main() {
         }
         return sum;
     };
-    std::println("золота во всём подземелье: {}", total(dungeon));
+    std::println("золота во всем подземелье: {}", total(dungeon));
 }

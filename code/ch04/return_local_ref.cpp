@@ -3,7 +3,7 @@
 
 int& make_bonus() {
     int bonus = 5;
-    return bonus;     // так нельзя: bonus умрёт вместе с кадром функции
+    return bonus;     // так нельзя: bonus умрет вместе с кадром функции
 }
 
 int main() {

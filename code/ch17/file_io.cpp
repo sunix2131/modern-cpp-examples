@@ -23,7 +23,7 @@ int main() {
         std::println("{:<6} {:>4}", name, score);
         best = score > best ? score : best;
     }
-    std::println("лучший счёт: {}", best);
+    std::println("лучший счет: {}", best);
 
     std::ifstream missing{"/нет/такой/папки/файл.txt"};
     std::println("открылся несуществующий? {}", static_cast<bool>(missing));

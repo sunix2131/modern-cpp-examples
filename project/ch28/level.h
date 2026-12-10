@@ -23,7 +23,7 @@ inline constexpr LevelRows first_level = {
 
 inline constexpr Position hero_start{1, 1};
 
-// Карта. Инвариант: всё за пределами строк считается стеной.
+// Карта. Инвариант: все за пределами строк считается стеной.
 class Level {
 public:
     explicit Level(const LevelRows& rows) : rows_{rows} {}

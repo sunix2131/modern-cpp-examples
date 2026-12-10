@@ -4,7 +4,7 @@
 
 template <typename... Ts>
 auto sum(const Ts&... values) {
-    return (... + values);                   // ((a + b) + c) + d — левая свёртка
+    return (... + values);                   // ((a + b) + c) + d — левая свертка
 }
 
 template <typename... Ts>

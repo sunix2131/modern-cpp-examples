@@ -12,8 +12,8 @@ int main() {
 
     std::println("есть 7? {}", std::find(hits.begin(), hits.end(), 7) != hits.end());
     auto heavy = std::find_if(hits.begin(), hits.end(), is_heavy);
-    std::println("первый тяжёлый удар: {}", *heavy);
-    std::println("тяжёлых ударов: {}", std::count_if(hits.begin(), hits.end(), is_heavy));
+    std::println("первый тяжелый удар: {}", *heavy);
+    std::println("тяжелых ударов: {}", std::count_if(hits.begin(), hits.end(), is_heavy));
     std::println("все больше нуля? {}", std::all_of(hits.begin(), hits.end(), [](int h) { return h > 0; }));
     std::println("самый слабый: {}", *std::min_element(hits.begin(), hits.end()));
     std::println("сумма: {}", std::accumulate(hits.begin(), hits.end(), 0));

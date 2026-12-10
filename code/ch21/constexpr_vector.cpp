@@ -12,7 +12,7 @@ constexpr int distinct_letters(std::string_view word) {
             seen.push_back(c);
         }
     }
-    return static_cast<int>(seen.size());           // наружу отдаём только число
+    return static_cast<int>(seen.size());           // наружу отдаем только число
 }
 
 static_assert(distinct_letters("abracadabra") == 5);

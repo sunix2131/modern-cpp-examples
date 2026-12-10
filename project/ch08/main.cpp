@@ -27,7 +27,7 @@ int main() {
         if (command == dungeon::Command::Quit) {
             log.write("игрок вышел");
             std::println("До встречи!");
-            return 0;                       // log всё равно запишет итог: сработает деструктор
+            return 0;                       // log все равно запишет итог: сработает деструктор
         }
         if (command == dungeon::Command::Unknown) {
             std::println("Не понимаю '{}'", input);

@@ -4,7 +4,7 @@
 
 template <typename T>
 struct Counter {
-    static inline int created = 0;            // у каждой инстанции — свой счётчик!
+    static inline int created = 0;            // у каждой инстанции — свой счетчик!
     Counter() { created = created + 1; }
 };
 

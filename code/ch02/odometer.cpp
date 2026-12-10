@@ -1,4 +1,4 @@
-// Беззнаковые числа ходят по кругу, как счётчик пробега.
+// Беззнаковые числа ходят по кругу, как счетчик пробега.
 #include <cstdint>
 #include <limits>
 #include <print>
@@ -8,7 +8,7 @@ int main() {
     ++steps;                              // 255
     std::println("шагов: {}", steps);
     ++steps;                              // 256 не помещается в 8 бит...
-    std::println("шагов: {}", steps);     // ...и счётчик обнуляется
+    std::println("шагов: {}", steps);     // ...и счетчик обнуляется
 
     unsigned int big = std::numeric_limits<unsigned int>::max();
     std::println("max unsigned int = {}", big);

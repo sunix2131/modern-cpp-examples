@@ -59,7 +59,7 @@ std::string save_text(const Game& game) {
 bool save_game(const Game& game, const std::filesystem::path& path) {
     std::ofstream out{path};
     out << save_text(game);
-    out.close();               // дописать буфер на диск: ошибка записи тоже попадёт в out
+    out.close();               // дописать буфер на диск: ошибка записи тоже попадет в out
     return static_cast<bool>(out);
 }
 

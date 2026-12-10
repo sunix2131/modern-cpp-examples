@@ -11,7 +11,7 @@ public:
     int width() const { return Width; }
 
 private:
-    std::array<T, size> cells_{};          // никакой кучи: всё внутри объекта
+    std::array<T, size> cells_{};          // никакой кучи: все внутри объекта
 };
 
 int main() {

@@ -8,7 +8,7 @@ std::vector<std::string> make_bag() {
 }
 
 int main() {
-    std::vector<std::string> bag = make_bag();     // контейнер живёт, пока мы по нему идём
+    std::vector<std::string> bag = make_bag();     // контейнер живет, пока мы по нему идем
     for (auto it = bag.begin(); it != bag.end(); ++it) {
         std::println("{}", *it);
     }

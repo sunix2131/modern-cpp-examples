@@ -10,7 +10,7 @@ set(CMAKE_CXX_MODULE_STD ON)
 
 add_library(dice)
 target_sources(dice
-    PUBLIC FILE_SET CXX_MODULES FILES dice.cppm   # интерфейс: из него соберётся BMI
+    PUBLIC FILE_SET CXX_MODULES FILES dice.cppm   # интерфейс: из него соберется BMI
     PRIVATE dice.cpp)                             # реализация: обычный объектный файл
 target_compile_options(dice PRIVATE -Wall -Wextra -pedantic)
 

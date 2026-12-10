@@ -1,4 +1,4 @@
-// Одна из строк не соберётся.
+// Одна из строк не соберется.
 #include <print>
 
 void describe(int value)    { std::println("целое: {}", value); }

@@ -8,7 +8,7 @@ struct Position {
 };
 
 template <>
-struct std::formatter<Position> : std::formatter<std::string> {   // берём разбор формата у строки
+struct std::formatter<Position> : std::formatter<std::string> {   // берем разбор формата у строки
     auto format(Position p, std::format_context& ctx) const {
         return std::formatter<std::string>::format(std::format("({}, {})", p.x, p.y), ctx);
     }

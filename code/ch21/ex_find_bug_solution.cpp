@@ -1,4 +1,4 @@
-// Всё, что вызывается при компиляции, — constexpr.
+// Все, что вызывается при компиляции, — constexpr.
 #include <array>
 #include <print>
 

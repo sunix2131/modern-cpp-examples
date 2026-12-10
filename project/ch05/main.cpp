@@ -22,7 +22,7 @@ bool is_inside(const Level& level, int x, int y) {
            x >= 0 && x < static_cast<int>(level[y].size());
 }
 
-// Всё, что за пределами карты, считаем стеной — так герой не «выпадет» в чужую память.
+// Все, что за пределами карты, считаем стеной — так герой не «выпадет» в чужую память.
 char cell_at(const Level& level, int x, int y) {
     if (!is_inside(level, x, y)) {
         return '#';

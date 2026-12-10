@@ -1,6 +1,6 @@
 // Ловушка: параметр, который упоминает post, обязан быть const.
 int heal(int hp, int amount)
-    post(result : result >= hp)             // hp можно поменять в теле — проверка соврёт
+    post(result : result >= hp)             // hp можно поменять в теле — проверка соврет
 {
     return hp + amount;
 }

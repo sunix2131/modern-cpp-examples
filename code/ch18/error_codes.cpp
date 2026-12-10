@@ -2,7 +2,7 @@
 #include <print>
 #include <string>
 
-// Вернёт цену предмета или -1, если такого нет.
+// Вернет цену предмета или -1, если такого нет.
 int price_of(const std::string& item) {
     if (item == "меч") {
         return 40;

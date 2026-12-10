@@ -5,7 +5,7 @@
 
 void describe(const auto&) { std::println("что-то"); }                                   // для всех
 void describe(const std::integral auto& x) { std::println("целое {}", x); }              // уже
-void describe(const std::signed_integral auto& x) { std::println("целое со знаком {}", x); }   // ещё уже
+void describe(const std::signed_integral auto& x) { std::println("целое со знаком {}", x); }   // еще уже
 void describe(const std::floating_point auto& x) { std::println("дробное {}", x); }
 
 int main() {

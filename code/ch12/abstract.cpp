@@ -8,7 +8,7 @@ class Spell {                                        // «интерфейс» �
 public:
     virtual ~Spell() = default;
     virtual std::string name() const = 0;            // = 0: чисто виртуальная функция
-    virtual int cast(int target_hp) const = 0;       // вернёт новое здоровье цели
+    virtual int cast(int target_hp) const = 0;       // вернет новое здоровье цели
 };
 
 class Fireball : public Spell {

@@ -15,7 +15,7 @@ struct Item {
         }
         return name <=> other.name;                   // при равной редкости — по алфавиту
     }
-    bool operator==(const Item& other) const = default;   // == отдельно: <=> его не даёт
+    bool operator==(const Item& other) const = default;   // == отдельно: <=> его не дает
 };
 
 int main() {

@@ -1,4 +1,4 @@
-// Параметр-«приёмник» по значению + std::move.
+// Параметр-«приемник» по значению + std::move.
 #include <print>
 #include <string>
 #include <utility>
@@ -14,7 +14,7 @@ struct Loud {
 class Party {
 public:
     Party() { members_.reserve(10); }
-    void join(Loud member) {                       // берём во владение
+    void join(Loud member) {                       // берем во владение
         members_.push_back(std::move(member));     // и перекладываем дальше
     }
     int size() const { return static_cast<int>(members_.size()); }

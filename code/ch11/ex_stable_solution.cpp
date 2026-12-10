@@ -27,7 +27,7 @@ public:
         return nullptr;
     }
 
-    std::unique_ptr<Horse> sell(const std::string& name) {  // отдаём владение покупателю
+    std::unique_ptr<Horse> sell(const std::string& name) {  // отдаем владение покупателю
         for (std::size_t i = 0; i < horses_.size(); ++i) {
             if (horses_[i]->name == name) {
                 std::unique_ptr<Horse> sold = std::move(horses_[i]);

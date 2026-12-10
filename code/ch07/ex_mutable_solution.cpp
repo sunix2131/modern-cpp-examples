@@ -10,7 +10,7 @@ public:
     int reads() const { return reads_; }
 private:
     int hp_ = 10;
-    mutable int reads_ = 0;     // служебный счётчик, не часть «состояния» героя
+    mutable int reads_ = 0;     // служебный счетчик, не часть «состояния» героя
 };
 
 int main() {

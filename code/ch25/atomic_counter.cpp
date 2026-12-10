@@ -1,4 +1,4 @@
-// std::atomic<int> — турникет: щёлкает строго по одному, без мьютекса.
+// std::atomic<int> — турникет: щелкает строго по одному, без мьютекса.
 #include <atomic>
 #include <print>
 #include <thread>

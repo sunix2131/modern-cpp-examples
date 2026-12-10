@@ -1,4 +1,4 @@
-// Инвентарь со счётчиками.
+// Инвентарь со счетчиками.
 #include <map>
 #include <print>
 #include <string>

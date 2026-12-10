@@ -1,4 +1,4 @@
-// std::latch — «ждём, пока все трое отметятся».
+// std::latch — «ждем, пока все трое отметятся».
 #include <array>
 #include <latch>
 #include <print>
@@ -17,7 +17,7 @@ int main() {
             all_back.count_down();                                // отметился
         });
     }
-    all_back.wait();                        // ждём всех троих
+    all_back.wait();                        // ждем всех троих
     std::println("разведчики вернулись: {}", found);
 }
 

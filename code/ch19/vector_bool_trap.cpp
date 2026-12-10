@@ -1,4 +1,4 @@
-// std::vector<bool> — особая специализация, ссылку на bool не даёт.
+// std::vector<bool> — особая специализация, ссылку на bool не дает.
 #include <vector>
 
 template <typename T>

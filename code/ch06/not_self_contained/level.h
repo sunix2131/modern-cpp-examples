@@ -3,4 +3,4 @@
 
 #include <string_view>
 
-using Rows = std::vector<std::string_view>;   // так нельзя: <vector> не подключён
+using Rows = std::vector<std::string_view>;   // так нельзя: <vector> не подключен

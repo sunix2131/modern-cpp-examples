@@ -1,4 +1,4 @@
-// map[key] при чтении создаёт элемент.
+// map[key] при чтении создает элемент.
 #include <map>
 #include <print>
 #include <string>

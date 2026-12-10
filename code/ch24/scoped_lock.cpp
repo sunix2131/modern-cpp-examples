@@ -1,4 +1,4 @@
-// std::scoped_lock берёт несколько мьютексов сразу — без взаимоблокировки.
+// std::scoped_lock берет несколько мьютексов сразу — без взаимоблокировки.
 #include <mutex>
 #include <print>
 #include <thread>

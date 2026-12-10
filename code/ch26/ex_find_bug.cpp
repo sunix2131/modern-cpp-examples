@@ -5,7 +5,7 @@
 #include <string_view>
 
 std::string load_story() {
-    return "В глубине подземелья спит старый дракон и сторожит своё золото";
+    return "В глубине подземелья спит старый дракон и сторожит свое золото";
 }
 
 std::generator<std::string_view> words(std::string_view text) {

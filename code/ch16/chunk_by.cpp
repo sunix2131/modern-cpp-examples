@@ -4,7 +4,7 @@
 #include <vector>
 
 int main() {
-    std::vector<int> log{1, 1, 2, 2, 2, 3, 1, 1};   // номера комнат, по которым шёл герой
+    std::vector<int> log{1, 1, 2, 2, 2, 3, 1, 1};   // номера комнат, по которым шел герой
 
     for (auto group : log | std::views::chunk_by([](int a, int b) { return a == b; })) {
         std::print("комната {} × {}; ", group.front(), group.size());
